@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="ProjectModuleManager">
+    <modules>
+      <!-- 旧的手工模块已移除：src/main/main.iml 与 src/test/test.iml
+           指向不存在的 D:/Cplex/cplex/lib/cplex.jar，且缺少 Gson/JUnit 依赖。
+           Maven 重新导入 pom.xml 后会自动生成正确的模块配置。 -->
+
+    </modules>
+  </component>
+</project>

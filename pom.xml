@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <!-- Maven基础版本，固定4.0.0 -->
+    <modelVersion>4.0.0</modelVersion>
+
+    <!-- 自定义项目坐标（自己修改） -->
+    <groupId>vppvwgc2d</groupId>
+    <artifactId>cplex-opt-project</artifactId>
+    <version>1.0.0</version>
+    <!-- 打包方式：jar普通Java程序 -->
+    <packaging>jar</packaging>
+    <name>cplex-opt-project</name>
+
+    <!-- 全局属性：Java 版本与字符编码 -->
+    <properties>
+        <maven.compiler.source>17</maven.compiler.source>
+        <maven.compiler.target>17</maven.compiler.target>
+        <maven.compiler.release>17</maven.compiler.release>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
+    </properties>
+
+    <!-- 依赖区：Gson JSON工具、CPLEX 求解器、JUnit 5 测试 -->
+    <dependencies>
+        <!-- Gson：JSON 序列化/反序列化 -->
+        <dependency>
+            <groupId>com.google.code.gson</groupId>
+            <artifactId>gson</artifactId>
+            <version>2.8.9</version>
+        </dependency>
+        <!-- CPLEX 22.2.0.0：IBM ILOG 整数规划/分支定价求解引擎
+             注意：本地需通过 mvn install:install-file 把 cplex-22.2.0.0.jar 装入本地仓库
+             （groupId=com.ibm, artifactId=cplex, version=22.2.0.0）-->
+        <dependency>
+            <groupId>com.ibm</groupId>
+            <artifactId>cplex</artifactId>
+            <version>22.2.0.0</version>
+        </dependency>
+        <!-- JUnit 5：单元测试 -->
+        <dependency>
+            <groupId>org.junit.jupiter</groupId>
+            <artifactId>junit-jupiter</artifactId>
+            <version>5.9.2</version>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+
+    <!-- 构建配置 -->
+    <build>
+        <plugins>
+            <!-- 编译插件：显式锁定版本，使用 release 形式 -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <version>3.13.0</version>
+                <configuration>
+                    <release>${maven.compiler.release}</release>
+                    <encoding>UTF-8</encoding>
+                </configuration>
+            </plugin>
+            <!-- 测试插件：锁定版本，避免 surefire 拉取不一致 -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-surefire-plugin</artifactId>
+                <version>3.5.4</version>
+                <configuration>
+                    <argLine>
+                        --add-opens java.base/java.lang=ALL-UNNAMED
+                        --add-opens java.base/java.util=ALL-UNNAMED
+                    </argLine>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+</project>
